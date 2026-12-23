@@ -90,4 +90,32 @@ public class studentManager {
             }
         }
     }
+
+    public void delete(int studentId) {
+        int studentNumber = 1001;
+
+        int start = 0;
+        int end = this.stud.size() - 1;
+
+        while(start <= end) {
+            int mid = start + end / 2;
+
+            if(this.stud.get(mid).getStudentId() == studentId) {
+                this.stud.remove(mid);
+
+                for(student student : this.stud) {
+                    student.setStudentId(studentNumber);
+                    studentNumber++;
+                }
+            }
+
+            if (studentId > this.stud.get(mid).getStudentId()) {
+                start = mid + 1;
+            } else {
+                end = mid - 1;
+            }
+        }
+    }
+
+  
 }
