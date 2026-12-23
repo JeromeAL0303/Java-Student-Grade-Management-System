@@ -117,5 +117,27 @@ public class studentManager {
         }
     }
 
-  
+    public Double calculateAvg(int studentId) {
+        int start = 0;
+        int end = this.stud.size() - 1;
+        
+        while(start <=  end) {
+            int mid = start + end / 2;
+
+            if(this.stud.get(mid).getStudentId() == studentId) {
+                return (this.stud.get(mid).getMathGrade() + this.stud.get(mid).getEnglishGrade() + this.stud.get(mid).getScienceGrade() + this.stud.get(mid).getMapehGrade()) / 4;
+            }
+
+            if(studentId > this.stud.get(mid).getStudentId()) {
+                start = mid + 1;
+            } else {
+                end = mid - 1;
+            }
+        }
+        return null;
+    }
+
+    public void save() {
+        this.file.updateStudentCSV();
+    }
 }
