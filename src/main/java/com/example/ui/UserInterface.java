@@ -59,7 +59,25 @@ public class UserInterface {
                     break;
                 }
                 case 2: {
+                    System.out.println("===== SEARCH STUDENT =====");
+                    System.out.print("Enter Student ID: ");
+                    int studentId = Integer.valueOf(this.scan.nextLine());
 
+                    this.manager.search(studentId);
+                    break;
+                }
+                case 3: {
+                    System.out.println("===== DELETE STUDENT =====");
+                    System.out.print("Enter Student ID: ");
+                    int studentId = Integer.valueOf(this.scan.nextLine());
+
+                    if (this.manager.findStudent(studentId) != null) {
+                        System.out.println("Student found!");
+                        System.out.println("Name: " + this.manager.findStudent(studentId).getFirstName() + " " + this.manager.findStudent(studentId).getLastName() + "\n");                        
+                        
+                        this.manager.delete(studentId);
+                    }
+                    break;
                 }
             }
         }
