@@ -33,6 +33,12 @@ public class studentManager {
         return null;
     }
 
+    public double totalGrade(int studentId) {
+        student found = this.findStudent(studentId);
+
+        return found.getMathGrade() + found.getEnglishGrade() + found.getScienceGrade() + found.getMapehGrade();
+    }
+
     public void add(int studentId, String firstName, String lastName, Double math, Double english, Double science, Double mapeh) {
         int studentNumber = 1000;
 
@@ -51,10 +57,10 @@ public class studentManager {
     }
 
     public void viewAll() {
-        System.out.println(this.file.columnName().get(0) + " | " + this.file.columnName().get(1) + " | " + this.file.columnName().get(2) + " | " + this.file.columnName().get(3) + " | " +this.file.columnName().get(4) + " | " + this.file.columnName().get(5) + " | " + this.file.columnName().get(6) + " | ");
+        System.out.println(this.file.columnName().get(0) + " | " + this.file.columnName().get(1) + " | " + this.file.columnName().get(2) + " | " + this.file.columnName().get(3) + " | " +this.file.columnName().get(4) + " | " + this.file.columnName().get(5) + " | " + this.file.columnName().get(6) + " | AVERAGE |");
         
         for(student studs: this.stud) {
-            System.out.println(studs);
+            System.out.println(studs + " | " + this.calculateAvg(studs.getStudentId()));
         }
     }
 
@@ -116,13 +122,13 @@ public class studentManager {
         student found = this.findStudent(studentId);
 
         if(found != null) {
-            return (found.getMathGrade() + found.getEnglishGrade() + found.getScienceGrade() + found.getMapehGrade()) / 4;
+            return this.totalGrade(studentId) / 4;
         }
-
         return null;
     }
 
-    public void save() {
+    public int save() {
         this.file.updateStudentCSV();
+        return this.stud.size();
     }
 }
