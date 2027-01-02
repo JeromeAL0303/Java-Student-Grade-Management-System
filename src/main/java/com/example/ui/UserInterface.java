@@ -69,8 +69,6 @@ public class UserInterface {
 
     public void add() {
         System.out.println("===== ADD STUDENT =====");
-        System.out.print("Enter Student ID: ");
-        int studentId = Integer.valueOf(this.scan.nextLine());
 
         System.out.print("Enter First Name: ");
         String firstName = this.scan.nextLine();
@@ -91,7 +89,7 @@ public class UserInterface {
         System.out.print("Enter Mapeh Grade: ");
         double mapeh = Double.valueOf(this.scan.nextLine());
 
-        this.manager.add(studentId, firstName, lastName, math, science, english, mapeh);
+        this.manager.add(firstName, lastName, math, science, english, mapeh);
     }
 
     public void viewAll() {

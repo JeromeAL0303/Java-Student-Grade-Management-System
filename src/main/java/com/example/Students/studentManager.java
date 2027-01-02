@@ -39,7 +39,7 @@ public class studentManager {
         return found.getMathGrade() + found.getEnglishGrade() + found.getScienceGrade() + found.getMapehGrade();
     }
 
-    public void add(int studentId, String firstName, String lastName, Double math, Double english, Double science, Double mapeh) {
+    public void add(String firstName, String lastName, Double math, Double english, Double science, Double mapeh) {
         int studentNumber = 1000;
 
         if(! this.stud.isEmpty()) {
@@ -49,7 +49,7 @@ public class studentManager {
         }
         this.stud.add(new student(studentNumber, firstName, lastName, math, english, science, mapeh));
 
-        if(this.stud.get(this.stud.size() - 1).getStudentId() == studentId) {
+        if(this.stud.get(this.stud.size() - 1).getStudentId() == studentNumber) {
             System.out.println("Student successfully added!\n");
             System.out.println("Student ID: " + this.stud.get(this.stud.size() - 1).getStudentId());
             System.out.println("Name: " + this.stud.get(this.stud.size() - 1).getFirstName() + " " + this.stud.get(this.stud.size() - 1).getLastName());
